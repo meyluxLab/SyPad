@@ -1,0 +1,6 @@
+{
+  "name": "SyPad",
+  "description": "استودیو اختصاصی سبک و روان برای تدریس با قلم نوری و سورس کامل نسخه ویندوزی بومی C# / .NET 8 / WPF",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,37 @@
+appId: com.mehdimatloubi.sypad
+productName: SyPad
+copyright: Copyright © 2026 Mehdi Matloubi
+
+directories:
+  output: release
+
+files:
+  - dist/**/*
+  - electron/**/*
+  - public/pwa-512x512.png
+  - package.json
+  - "!node_modules/**/*"
+
+extraMetadata:
+  name: sypad
+  productName: SyPad
+  version: 1.0.0
+  description: SyPad — Teaching Studio for Surface Pen
+  main: electron/main.cjs
+
+win:
+  target:
+    - target: nsis
+      arch:
+        - x64
+  icon: public/pwa-512x512.png
+  artifactName: SyPad-Setup-${version}.exe
+
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: SyPad
+  deleteAppDataOnUninstall: false
