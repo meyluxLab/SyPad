@@ -29,14 +29,14 @@ export const SyPadLogo: React.FC<SyPadLogoProps> = ({ onClick }) => {
           <circle cx="12.6" cy="24.2" r="1.2" fill="#0F172A" />
           {/* Haettenschweiler italic SyPad mark on icon */}
           <text
-            x="19"
+            x="19.5"
             y="34.5"
             textAnchor="middle"
             fill="#FFFFFF"
             fontFamily="Haettenschweiler, Anton, Impact, sans-serif"
             fontStyle="italic"
             fontSize="12"
-            letterSpacing="0.3"
+            letterSpacing="-0.3"
           >
             Sy
             <tspan fill="#7DD3FC">Pad</tspan>
@@ -45,8 +45,8 @@ export const SyPadLogo: React.FC<SyPadLogoProps> = ({ onClick }) => {
       </span>
 
       <span className="flex flex-col leading-none" dir="ltr">
-        <span className="font-sypad flex items-baseline gap-[1px] text-[25px] leading-none pr-1">
-          <span className="text-slate-950 dark:text-white pr-[0.04em]">Sy</span>
+        <span className="font-sypad flex items-baseline gap-0 text-[25px] leading-none pr-1">
+          <span className="text-slate-950 dark:text-white">Sy</span>
           <span className="sypad-pad-gradient bg-gradient-to-l from-sky-600 via-sky-500 to-indigo-600 dark:from-sky-400 dark:to-indigo-400 bg-clip-text text-transparent">
             Pad
           </span>

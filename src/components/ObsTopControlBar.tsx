@@ -13,14 +13,14 @@ import {
   X,
 } from 'lucide-react';
 import {
-  ObsWebSocketClient,
   resolveObsPresetScene,
   type ObsSlidePreset,
-  type ObsStatusSnapshot,
 } from '../lib/obsWebSocket';
 import { toPersianDigits } from '../lib/sypadCore';
+import type { ObsStudioController } from '../hooks/useObsStudio';
 
 interface ObsTopControlBarProps {
+  obs: ObsStudioController;
   currentPage: number;
   totalPages: number;
   onPrevPage: () => void;
@@ -28,14 +28,6 @@ interface ObsTopControlBarProps {
   settingsOpen: boolean;
   onToggleSettings: (open: boolean) => void;
 }
-
-const INITIAL_STATE: ObsStatusSnapshot = {
-  status: 'disconnected',
-  recordState: 'idle',
-  scenes: [],
-  currentScene: '',
-  errorMessage: null,
-};
 
 const SLIDE_PRESETS: { id: ObsSlidePreset; label: string }[] = [
   { id: 'first', label: 'اسلاید اول' },
@@ -49,6 +41,7 @@ const SLIDE_PRESETS: { id: ObsSlidePreset; label: string }[] = [
  * matching the teacher's OBS Studio workflow, with all WebSocket state isolated from CanvasStage.
  */
 export const ObsTopControlBar: React.FC<ObsTopControlBarProps> = ({
+  obs,
   currentPage,
   totalPages,
   onPrevPage,
@@ -56,30 +49,8 @@ export const ObsTopControlBar: React.FC<ObsTopControlBarProps> = ({
   settingsOpen,
   onToggleSettings,
 }) => {
-  const [wsUrl, setWsUrl] = useState<string>(() => {
-    try {
-      return localStorage.getItem('sypad_obs_url_v1') || 'ws://127.0.0.1:4455';
-    } catch {
-      return 'ws://127.0.0.1:4455';
-    }
-  });
-  const [password, setPassword] = useState<string>('');
   const [showConnConfig, setShowConnConfig] = useState<boolean>(false);
-  const [snapshot, setSnapshot] = useState<ObsStatusSnapshot>(INITIAL_STATE);
-  const clientRef = useRef<ObsWebSocketClient | null>(null);
   const wrapRef = useRef<HTMLDivElement | null>(null);
-
-  useEffect(() => {
-    clientRef.current = new ObsWebSocketClient((patch) => {
-      setSnapshot((prev) => ({
-        ...prev,
-        ...patch,
-      }));
-    });
-    return () => {
-      clientRef.current?.disconnect(false);
-    };
-  }, []);
 
   useEffect(() => {
     if (!settingsOpen) return;
@@ -94,58 +65,19 @@ export const ObsTopControlBar: React.FC<ObsTopControlBarProps> = ({
     return () => window.removeEventListener('mousedown', onOutside);
   }, [settingsOpen, onToggleSettings]);
 
-  const isConnected = snapshot.status === 'connected';
-  const isConnecting = snapshot.status === 'connecting';
+  const { snapshot, isConnected, isConnecting, statusText, wsUrl, setWsUrl, password, setPassword } = obs;
 
   const handleConnect = (e?: React.FormEvent) => {
     e?.preventDefault();
-    try {
-      localStorage.setItem('sypad_obs_url_v1', wsUrl.trim() || 'ws://127.0.0.1:4455');
-    } catch {
-      // Ignore storage failures
-    }
-    clientRef.current?.connect(wsUrl, password);
+    obs.connect();
   };
 
-  const handleDisconnect = () => {
-    clientRef.current?.disconnect(true);
-  };
-
-  const handleStartOrResume = () => {
-    if (snapshot.recordState === 'paused') {
-      clientRef.current?.sendRequest('ResumeRecord');
-    } else {
-      clientRef.current?.sendRequest('StartRecord');
-    }
-  };
-
-  const handlePause = () => {
-    clientRef.current?.sendRequest('PauseRecord');
-  };
-
-  const handleStop = () => {
-    clientRef.current?.sendRequest('StopRecord');
-  };
-
-  const handleSwitchScene = (sceneName: string) => {
-    clientRef.current?.sendRequest('SetCurrentProgramScene', { sceneName });
-  };
-
-  const handleSelectPreset = (preset: ObsSlidePreset) => {
-    const target = resolveObsPresetScene(preset, snapshot.scenes);
-    if (target) handleSwitchScene(target);
-  };
-
-  const statusText =
-    snapshot.recordState === 'recording'
-      ? 'در حال ضبط'
-      : snapshot.recordState === 'paused'
-        ? 'مکث'
-        : isConnecting
-          ? 'در حال اتصال…'
-          : isConnected
-            ? 'متصل'
-            : 'قطع';
+  const handleDisconnect = obs.disconnect;
+  const handleStartOrResume = obs.startOrResume;
+  const handlePause = obs.pause;
+  const handleStop = obs.stop;
+  const handleSwitchScene = obs.switchScene;
+  const handleSelectPreset = obs.selectPreset;
 
   return (
     <div

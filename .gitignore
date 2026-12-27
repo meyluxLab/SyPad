@@ -9,4 +9,7 @@ coverage/
 release/
 .pw/
 .playwright-cli/
-
+.aistudio/
+dev-dist/
+SyPad-Windows/
+bun.lock

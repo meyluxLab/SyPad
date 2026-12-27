@@ -32,13 +32,13 @@
   font-family: 'Haettenschweiler', 'Anton', 'Impact', 'Arial Narrow', sans-serif;
   font-style: italic;
   font-weight: 400;
-  letter-spacing: 0.03em;
+  letter-spacing: -0.02em;
 }
 
 .sypad-pad-gradient {
   display: inline-block;
-  padding: 0.04em 0.24em 0.06em 0.04em;
-  margin: -0.04em -0.2em -0.06em -0.02em;
+  padding: 0.04em 0.24em 0.06em 0.02em;
+  margin: -0.04em -0.2em -0.06em -0.04em;
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
 }

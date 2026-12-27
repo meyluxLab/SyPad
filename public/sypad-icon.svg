@@ -9,5 +9,5 @@
   <rect width="128" height="128" rx="28" fill="url(#bg)"/>
   <path d="M40 70 L84 26 L94 36 L50 80 L34 84 Z" fill="#FFFFFF"/>
   <path d="M74 16 L84 26 L94 36 L100 30 C104 26 104 20 100 16 L94 10 C90 6 84 6 80 10 Z" fill="#FACC15"/>
-  <text x="61" y="112" text-anchor="middle" fill="#FFFFFF" font-family="Haettenschweiler, Anton, Impact, sans-serif" font-style="italic" font-size="36" letter-spacing="1">Sy<tspan fill="#7DD3FC">Pad</tspan></text>
+  <text x="63" y="112" text-anchor="middle" fill="#FFFFFF" font-family="Haettenschweiler, Anton, Impact, sans-serif" font-style="italic" font-size="36" letter-spacing="-0.8">Sy<tspan fill="#7DD3FC">Pad</tspan></text>
 </svg>

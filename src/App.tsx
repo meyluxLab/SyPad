@@ -61,6 +61,7 @@ import { StartScreen } from './components/StartScreen';
 import { QuickAccessDock } from './components/QuickAccessDock';
 import { QuickColorBar } from './components/QuickColorBar';
 import { ObsTopControlBar } from './components/ObsTopControlBar';
+import { useObsStudio } from './hooks/useObsStudio';
 
 pdfjsLib.GlobalWorkerOptions.workerSrc = pdfWorkerUrl;
 
@@ -131,6 +132,7 @@ function createInitialTab(): DocTabState {
 }
 
 export default function App() {
+  const obs = useObsStudio();
   const [activeTab, setActiveTab] = useState<AppTab>('teach');
   const [showStartScreen, setShowStartScreen] = useState<boolean>(() => {
     try {
@@ -971,6 +973,7 @@ export default function App() {
         <input ref={fileInputRef} type="file" accept="application/pdf" className="hidden" onChange={handlePdfUpload} />
         <input ref={tpadInputRef} type="file" accept=".tpad,application/json" className="hidden" onChange={handleImportTpad} />
         <StartScreen
+          obs={obs}
           isDark={isDark}
           onToggleDark={() => setIsDark((v) => !v)}
           hasPreviousSession={prevMeta.exists}
@@ -1003,6 +1006,7 @@ export default function App() {
 
           {/* Zone 2: Top OBS Studio WebSocket v5 Control Bar + Slide Switcher */}
           <ObsTopControlBar
+            obs={obs}
             currentPage={safePageIndex}
             totalPages={totalPages}
             onPrevPage={() => setCurrentPage((p) => Math.max(0, p - 1))}

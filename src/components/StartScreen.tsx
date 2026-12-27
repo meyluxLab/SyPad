@@ -1,9 +1,12 @@
 import React from 'react';
 import { FilePlus2, FileUp, History, Moon, Sun } from 'lucide-react';
 import { SyPadLogo } from './SyPadLogo';
+import { ObsStartBar } from './ObsStartBar';
 import { toPersianDigits } from '../lib/sypadCore';
+import type { ObsStudioController } from '../hooks/useObsStudio';
 
 interface StartScreenProps {
+  obs: ObsStudioController;
   isDark: boolean;
   onToggleDark: () => void;
   hasPreviousSession: boolean;
@@ -19,6 +22,7 @@ interface StartScreenProps {
  * Presents the 3 requested entry actions directly with zero clutter.
  */
 export const StartScreen: React.FC<StartScreenProps> = ({
+  obs,
   isDark,
   onToggleDark,
   hasPreviousSession,
@@ -49,8 +53,8 @@ export const StartScreen: React.FC<StartScreenProps> = ({
       </header>
 
       {/* Focused Center Stage */}
-      <main className="flex-1 flex flex-col items-center justify-center px-6 py-8">
-        <div className="w-full max-w-3xl space-y-8 text-center">
+      <main className="flex-1 flex flex-col items-center justify-center px-6 py-4 overflow-y-auto ui-scroll">
+        <div className="w-full max-w-3xl space-y-6 text-center">
           <div className="space-y-3">
             <h1 className="flex flex-wrap items-baseline justify-center gap-x-2.5 gap-y-1 text-2xl sm:text-4xl font-black tracking-tight text-slate-900 dark:text-white leading-tight">
               <span className="bg-gradient-to-l from-slate-900 via-slate-800 to-sky-900 dark:from-white dark:via-slate-100 dark:to-sky-200 bg-clip-text text-transparent">
@@ -59,9 +63,9 @@ export const StartScreen: React.FC<StartScreenProps> = ({
               <span
                 dir="ltr"
                 data-testid="start-hero-sypad"
-                className="font-sypad inline-flex items-baseline gap-[2px] text-[1.28em] leading-none drop-shadow-2xs pr-2"
+                className="font-sypad inline-flex items-baseline gap-0 text-[1.28em] leading-none drop-shadow-2xs pr-2"
               >
-                <span className="text-slate-950 dark:text-white pr-[0.04em]">Sy</span>
+                <span className="text-slate-950 dark:text-white">Sy</span>
                 <span className="sypad-pad-gradient bg-gradient-to-l from-sky-600 via-sky-500 to-indigo-600 dark:from-sky-400 dark:to-indigo-400 bg-clip-text text-transparent">
                   Pad
                 </span>
@@ -136,19 +140,22 @@ export const StartScreen: React.FC<StartScreenProps> = ({
               </div>
             </button>
           </div>
+
+          {/* Direct OBS Studio Recording & Slide Controls on Start Screen */}
+          <ObsStartBar obs={obs} />
         </div>
       </main>
 
       {/* Instructor / Brand Logo Footer (prominent size, clean in Light & Dark modes) */}
-      <footer className="px-6 pt-2 pb-6 flex items-center justify-center shrink-0">
+      <footer className="px-6 pt-1 pb-4 flex items-center justify-center shrink-0">
         <div
           data-testid="start-brand-logo"
-          className="inline-flex items-center justify-center transition-colors dark:bg-white dark:px-6 dark:py-3 dark:rounded-2xl dark:shadow-xl dark:ring-1 dark:ring-white/10"
+          className="inline-flex items-center justify-center transition-colors dark:bg-white dark:px-6 dark:py-2.5 dark:rounded-2xl dark:shadow-xl dark:ring-1 dark:ring-white/10"
         >
           <img
             src="/assets/aistudio/logo_de1a7ee8.png"
             alt="مهدی مطلوبی — دبیر و مدرس فیزیک، ریاضیات، هوش مصنوعی و الکترونیک"
-            className="h-40 sm:h-48 w-auto object-contain mix-blend-multiply dark:mix-blend-normal select-none pointer-events-none"
+            className="h-32 sm:h-40 w-auto object-contain mix-blend-multiply dark:mix-blend-normal select-none pointer-events-none"
           />
         </div>
       </footer>
